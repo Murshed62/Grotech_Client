@@ -1,0 +1,55 @@
+/* === ActionMenu Container === */
+.actionMenuContainer {
+  position: absolute;
+  background-color: #ffffff;
+  z-index: 999999; /* very high to surpass DataTable layers */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  min-width: 160px;
+  border-radius: 6px;
+  overflow: visible; /* IMPORTANT: allow dropdown contents */
+  right: 0;
+  top: 100%;
+  margin-top: 6px;
+}
+
+/* Parent wrapper used inside ListViewComponent */
+.actionMenuParent {
+  position: relative !important;
+  overflow: visible !important;
+  z-index: 999999;
+}
+
+/* === Menu Item === */
+.actionMenu {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  padding: 0.7rem 1rem;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.actionMenu p {
+  font-size: 14px;
+  color: #333;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.actionMenu:hover {
+  background-color: #ffe6f0;
+}
+
+/* === Mobile Bottom Sheet === */
+@media screen and (max-width: 768px) {
+  .actionMenuContainer {
+    position: fixed !important;
+    bottom: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 40px);
+    max-width: 320px;
+    top: auto;
+  }
+}
